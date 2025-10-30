@@ -45,7 +45,7 @@ function renderPackages() {
         <p><strong>Durasi:</strong> ${p.duration}</p>
         <p><strong>Fasilitas:</strong> ${p.facilities.join(', ')}</p>
         <p class="price">${p.price}</p>
-        <a href="contact.php" class="button primary">Booking</a>
+        <a href="contact.php" class="button primary contact-link">Booking</a>
       </div>
     `).join('');
   }
@@ -135,6 +135,36 @@ $(document).ready(function(){
       }
     });
   });
+
+  // Responsive navigation toggle
+  const menuToggle = $('.menu-toggle');
+  const mainNav = $('#main-nav');
+
+  if (menuToggle.length && mainNav.length) {
+    const closeMenu = () => {
+      menuToggle.attr('aria-expanded', 'false');
+      mainNav.removeClass('open');
+    };
+
+    menuToggle.on('click', function(){
+      const expanded = $(this).attr('aria-expanded') === 'true';
+      const nextState = !expanded;
+      $(this).attr('aria-expanded', String(nextState));
+      mainNav.toggleClass('open', nextState);
+    });
+
+    mainNav.find('a').on('click', function(){
+      if (window.innerWidth <= 900) {
+        closeMenu();
+      }
+    });
+
+    $(window).on('resize', function(){
+      if (window.innerWidth > 900) {
+        closeMenu();
+      }
+    });
+  }
 
   // small UX: reveal effect on hover etc. (optional)
   $('.hover-zoom').on('mouseenter', function(){ $(this).find('img').css('transform','scale(1.06)'); });

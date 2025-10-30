@@ -65,7 +65,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   <header class="site-header small">
     <div class="container header-inner">
       <a href="index.html" class="logo">Susah n Bungah</a>
-      <nav class="main-nav">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="main-nav" id="main-nav">
         <a href="index.html">Home</a>
         <a href="about.html">About</a>
         <a href="services.html">Services</a>
@@ -118,15 +123,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <h4>Susah n Bungah</h4>
-          <p>Music House Studio — Malang</p>
-          <p>Email: <a href="mailto:SusahnBungah@gmail.com">SusahnBungah@gmail.com</a></p>
-        </div>
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <h4 class="footer-title">Susah n Bungah</h4>
+        <p class="footer-tagline">Music House Studio — Malang</p>
       </div>
-      <p class="copy">© 2025 Susah n Bungah — All rights reserved.</p>
+      <div class="footer-meta">
+        <a class="footer-mail" href="mailto:SusahnBungah@gmail.com">SusahnBungah@gmail.com</a>
+        <p class="footer-copy">© 2025 Susah n Bungah — All rights reserved.</p>
+      </div>
     </div>
   </footer>
 
